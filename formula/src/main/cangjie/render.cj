@@ -18,7 +18,12 @@ public class Render {
     }
 
     public func draw(g2: Graphic2D, background: UInt32): Unit {
-        unsafe { TeXRender_draw(nativePtr, g2.getG2(), 0, 0, background) }
+        draw(g2, background, (Int32(g2.width) - Int32(getWidth())) / 2,
+            (Int32(g2.height) - Int32(getHeight())) / 2)
+    }
+
+    public func draw(g2: Graphic2D, background: UInt32, x: Int32, y: Int32): Unit {
+        unsafe { TeXRender_draw(nativePtr, g2.getG2(), x, y, background) }
     }
 
     public func getTextSize(): Float32 {

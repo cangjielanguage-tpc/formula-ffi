@@ -32,14 +32,23 @@ public class Graphic2D {
     }
 
     public init(render: Render, colorFormat: ColorFormat) {
+        this(render, colorFormat, 2)
+    }
+
+    public init(render: Render, colorFormat: ColorFormat, padding: UInt32) {
+        this(render, colorFormat, padding, padding, padding, padding)
+    }
+
+    public init(render: Render, colorFormat: ColorFormat, top: UInt32, right: UInt32, bottom: UInt32, left: UInt32) {
         var w = render.getWidth()
         var h = render.getHeight()
-        var textSize = render.getTextSize()
-        this.w = w + UInt32(textSize / 9.0) + 1
-        this.h = h + UInt32(textSize / 9.0) + 1
-        if (this.w > MAX_GRAPHIC_DIM || this.h > MAX_GRAPHIC_DIM) {
-            throw Exception("bitmap size ${this.w}x${this.h} exceeds limit ${MAX_GRAPHIC_DIM}")
+        if (w > MAX_GRAPHIC_DIM || h > MAX_GRAPHIC_DIM ||
+            left > MAX_GRAPHIC_DIM - w || right > MAX_GRAPHIC_DIM - w - left ||
+            top > MAX_GRAPHIC_DIM - h || bottom > MAX_GRAPHIC_DIM - h - top) {
+            throw Exception("bitmap size with padding exceeds limit ${MAX_GRAPHIC_DIM}")
         }
+        this.w = w + left + right
+        this.h = h + top + bottom
         this.cf = match (colorFormat) {
             case COLOR_FORMAT_RGB_565 => RGB_565
             case COLOR_FORMAT_BGRA_8888 => BGRA_8888
