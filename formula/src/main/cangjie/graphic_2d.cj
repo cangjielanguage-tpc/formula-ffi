@@ -32,7 +32,7 @@ public class Graphic2D {
     }
 
     public init(render: Render, colorFormat: ColorFormat) {
-        this(render, colorFormat, 2)
+        this(render, colorFormat, 2, 0, 1, 0)
     }
 
     public init(render: Render, colorFormat: ColorFormat, padding: UInt32) {
