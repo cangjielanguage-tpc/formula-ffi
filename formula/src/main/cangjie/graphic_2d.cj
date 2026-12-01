@@ -1,6 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
 package formula
 
 let RGB_565: Int32 = 2
@@ -18,6 +15,8 @@ public class Graphic2D {
     var h: UInt32
     var w: UInt32
     var cf: Int32
+    var paddingLeft: UInt32
+    var paddingTop: UInt32
 
     public prop width: UInt32 {
         get() {
@@ -32,7 +31,7 @@ public class Graphic2D {
     }
 
     public init(render: Render, colorFormat: ColorFormat) {
-        this(render, colorFormat, 2, 0, 1, 0)
+        this(render, colorFormat, 2, 2, 1, 0)
     }
 
     public init(render: Render, colorFormat: ColorFormat, padding: UInt32) {
@@ -49,6 +48,8 @@ public class Graphic2D {
         }
         this.w = w + left + right
         this.h = h + top + bottom
+        this.paddingLeft = left
+        this.paddingTop = top
         this.cf = match (colorFormat) {
             case COLOR_FORMAT_RGB_565 => RGB_565
             case COLOR_FORMAT_BGRA_8888 => BGRA_8888

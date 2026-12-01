@@ -1,7 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
-
 package formula
 
 @C
@@ -18,8 +14,7 @@ public class Render {
     }
 
     public func draw(g2: Graphic2D, background: UInt32): Unit {
-        draw(g2, background, (Int32(g2.width) - Int32(getWidth())) / 2,
-            (Int32(g2.height) - Int32(getHeight())) / 2)
+        draw(g2, background, Int32(g2.paddingLeft), Int32(g2.paddingTop))
     }
 
     public func draw(g2: Graphic2D, background: UInt32, x: Int32, y: Int32): Unit {
