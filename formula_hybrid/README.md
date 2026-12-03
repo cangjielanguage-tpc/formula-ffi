@@ -3,7 +3,7 @@
 </div>
 
 <p align="center">
-<img alt="" src="https://img.shields.io/badge/release-v2.0.1-brightgreen" style="display: inline-block;" />
+<img alt="" src="https://img.shields.io/badge/release-v2.0.2-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/build-pass-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjc-v1.1.3-brightgreen" style="display: inline-block;" />
 <img alt="" src="https://img.shields.io/badge/cjcov-NA-red" style="display: inline-block;" />
@@ -70,10 +70,11 @@ formula_hybrid
 * 参数 - latexMathBackGroupColor LaTeX 公式背景颜色
 * 参数 - latexMathColorFormat LaTeX 公式图片格式
 * 参数 - resPath 字体资源路径。 默认"/data/storage/el1/bundle/entry/resources/resfile/res"
+* 参数 - padding 可选留白。默认上 2vp、右 2vp、下 1vp、左 0；数字按 vp 计算
 *
 * 返回值 - Promise<ArrayBuffer> 图片数组数据
 */
-latexStringToImage(latexMathTextString: string, latexMathTextSize: number, latexMathTextColor: number, latexMathBackGroupColor: number, latexMathColorFormat: LatexMathColorFormat, resPath?: string): Promise<ArrayBuffer>
+latexStringToImage(latexMathTextString: string, latexMathTextSize: number, latexMathTextColor: number, latexMathBackGroupColor: number, latexMathColorFormat: LatexMathColorFormat, resPath?: string, padding?: Padding | Length): Promise<ArrayBuffer>
 
 /**
  * 图片格式枚举
@@ -115,12 +116,13 @@ interface TeXParseResult {
 * 参数 - latexMathBackGroupColor LaTeX 公式背景颜色
 * 参数 - latexMathColorFormat LaTeX 公式图片格式
 * 参数 - resPath 字体资源路径。 默认"/data/storage/el1/bundle/entry/resources/resfile/res"
+* 参数 - padding 可选留白。默认上 2vp、右 2vp、下 1vp、左 0；数字按 vp 计算
 *
 * 返回值 - Promise<TeXParseResult> 解析结果对象
 *          - 成功时：resultCode=Success, imageBytes包含图片数据
 *          - 失败时：resultCode为错误码, imageBytes为空, errorMessage包含错误详情
 */
-latexStringToImageWithError(latexMathTextString: string, latexMathTextSize: number, latexMathTextColor: number, latexMathBackGroupColor: number, latexMathColorFormat: LatexMathColorFormat, resPath?: string): Promise<TeXParseResult>
+latexStringToImageWithError(latexMathTextString: string, latexMathTextSize: number, latexMathTextColor: number, latexMathBackGroupColor: number, latexMathColorFormat: LatexMathColorFormat, resPath?: string, padding?: Padding | Length): Promise<TeXParseResult>
 ```
 
 完整接口说明详见 [API](../doc/feature_api.md)。
