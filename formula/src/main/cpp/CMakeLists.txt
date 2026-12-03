@@ -5,7 +5,7 @@ include(CheckCXXCompilerFlag)
 set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -std=c++11 -w")
 
 include(cmake/clone-repo.cmake)
-clone_repo(https://gitcode.com/Cangjie-TPC/formula-ffi.git microtex-v2.0.1)
+clone_repo(https://gitcode.com/Cangjie-TPC/formula-ffi.git microtex-v2.0.2)
 
 # copy res dir
 
@@ -36,7 +36,8 @@ if(CHEMICAL_SYMBOLS)
 endif()
 
 add_compile_definitions(__OHOS__)
-add_link_options(-static-libstdc++ -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/export.map)
+add_compile_options(-fstack-protector-strong -O2 -D_FORTIFY_SOURCE=2)
+add_link_options(-static-libstdc++ -Wl,--version-script=${CMAKE_CURRENT_SOURCE_DIR}/export.map -Wl,-z,relro -Wl,-z,now -Wl,-z,noexecstack)
 
 add_library(latex SHARED ${SRC})
 

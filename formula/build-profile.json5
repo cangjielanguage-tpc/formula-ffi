@@ -4,7 +4,7 @@
     "externalNativeOptions": {
       "path": "./src/main/cpp/CMakeLists.txt",
       "arguments": "--log-level=verbose -DOHOS_STL=c++_shared -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_FLAGS='-s' -DCMAKE_CXX_FLAGS='-s'",
-      "cppFlags": "-fstack-protector-strong",
+      "cppFlags": "-fstack-protector-strong -D_FORTIFY_SOURCE=2 -O2",
       "abiFilters": [
         "arm64-v8a",
         "x86_64"

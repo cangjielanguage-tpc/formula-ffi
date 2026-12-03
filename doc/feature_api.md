@@ -98,7 +98,9 @@ public class TeXParseException <: Exception {
 ```
 public class Graphic2D {
     /*
-    * 初始化画布
+    * 初始化画布（默认留白）
+    *
+    * 默认留白为 top=2、right=2、bottom=1、left=0
     *
     * 参数 - render Render
     * 参数 - colorFormat 位图像素存储格式
@@ -106,6 +108,32 @@ public class Graphic2D {
     * 返回值 - Unit
     */
     public init(render: Render, colorFormat: ColorFormat)
+
+    /*
+    * 初始化画布（四边等值留白）
+    *
+    * 参数 - render Render
+    * 参数 - colorFormat 位图像素存储格式
+    * 参数 - padding 四边留白像素数
+    *
+    * 返回值 - Unit
+    */
+    public init(render: Render, colorFormat: ColorFormat, padding: UInt32)
+
+    /*
+    * 初始化画布（逐边留白）
+    *
+    * 参数 - render Render
+    * 参数 - colorFormat 位图像素存储格式
+    * 参数 - top 顶部留白像素数
+    * 参数 - right 右侧留白像素数
+    * 参数 - bottom 底部留白像素数
+    * 参数 - left 左侧留白像素数
+    *
+    * 返回值 - Unit
+    * 异常 - Exception 留白后位图尺寸超过上限（8192）时抛出
+    */
+    public init(render: Render, colorFormat: ColorFormat, top: UInt32, right: UInt32, bottom: UInt32, left: UInt32)
 
     /*
     * 获取画布ffi指针
@@ -212,12 +240,26 @@ public class Render {
     /*
     * 绘制图片
     *
+    * 内容绘制在画布的 (paddingLeft, paddingTop) 位置（与构造器留白一致，不居中）
+    *
     * 参数 - g2 Graphic2D
     * 参数 - background 背景色，ARGB格式
     *
     * 返回值 - Unit
     */
     public func draw(g2: Graphic2D, background: UInt32): Unit
+
+    /*
+    * 绘制图片（指定绘制坐标）
+    *
+    * 参数 - g2 Graphic2D
+    * 参数 - background 背景色，ARGB格式
+    * 参数 - x 内容绘制的横向偏移
+    * 参数 - y 内容绘制的纵向偏移
+    *
+    * 返回值 - Unit
+    */
+    public func draw(g2: Graphic2D, background: UInt32, x: Int32, y: Int32): Unit
 
     /*
     * 获取字体大小
@@ -315,6 +357,8 @@ M_x''' M'''_x M^{'''}_x M_x{'''} M^{\prime\backprime}
 ```
 cjc --import-path target/aarch64-linux-ohos/release -Ltarget/aarch64-linux-ohos/release/formula -Llib -lnative_drawing  -llatex -lformula_formula test.cj -o main
 ```
+
+> 说明：示例使用两参构造器与两参 draw（向后兼容）。默认留白为顶部 2、右侧 2、底部 1、左侧 0，位图尺寸为渲染尺寸加四边留白，公式绘制在留白偏移位置。
 
 运行结果如下：
 

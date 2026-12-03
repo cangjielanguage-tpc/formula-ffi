@@ -43,6 +43,7 @@ class EntryView {
 
     public override func aboutToAppear(): Unit {
         rendering = true
+        runPaddingChecks()
         renderAllFormulas()
         rendering = false
     }

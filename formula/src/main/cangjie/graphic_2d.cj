@@ -1,6 +1,3 @@
-/*
- * Copyright (c) Huawei Technologies Co., Ltd. 2024-2025. All rights reserved.
- */
 package formula
 
 let RGB_565: Int32 = 2
@@ -18,6 +15,8 @@ public class Graphic2D {
     var h: UInt32
     var w: UInt32
     var cf: Int32
+    var paddingLeft: UInt32
+    var paddingTop: UInt32
 
     public prop width: UInt32 {
         get() {
@@ -32,14 +31,25 @@ public class Graphic2D {
     }
 
     public init(render: Render, colorFormat: ColorFormat) {
+        this(render, colorFormat, 2, 2, 1, 0)
+    }
+
+    public init(render: Render, colorFormat: ColorFormat, padding: UInt32) {
+        this(render, colorFormat, padding, padding, padding, padding)
+    }
+
+    public init(render: Render, colorFormat: ColorFormat, top: UInt32, right: UInt32, bottom: UInt32, left: UInt32) {
         var w = render.getWidth()
         var h = render.getHeight()
-        var textSize = render.getTextSize()
-        this.w = w + UInt32(textSize / 9.0) + 1
-        this.h = h + UInt32(textSize / 9.0) + 1
-        if (this.w > MAX_GRAPHIC_DIM || this.h > MAX_GRAPHIC_DIM) {
-            throw Exception("bitmap size ${this.w}x${this.h} exceeds limit ${MAX_GRAPHIC_DIM}")
+        if (w > MAX_GRAPHIC_DIM || h > MAX_GRAPHIC_DIM ||
+            left > MAX_GRAPHIC_DIM - w || right > MAX_GRAPHIC_DIM - w - left ||
+            top > MAX_GRAPHIC_DIM - h || bottom > MAX_GRAPHIC_DIM - h - top) {
+            throw Exception("bitmap size with padding exceeds limit ${MAX_GRAPHIC_DIM}")
         }
+        this.w = w + left + right
+        this.h = h + top + bottom
+        this.paddingLeft = left
+        this.paddingTop = top
         this.cf = match (colorFormat) {
             case COLOR_FORMAT_RGB_565 => RGB_565
             case COLOR_FORMAT_BGRA_8888 => BGRA_8888
