@@ -16,12 +16,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PROJECT_ROOT = path.resolve(__dirname, '..');
 
 // formula har release 配置（v2.0.1 附件 formula_6.1.1-v2.0.1.har）
-// 附件已包含 PR #71 公式顶部裁切修复（2026-12-03 扫描 libformula.so 确认），
-// 当前附件 sha256 于 2026-12-03 下载校验通过：
-// f345866fc3a58fe3e471a13b819c387c049caee65271d80ee0fb9a7737ed80fb
 const RELEASE_TAG = 'v2.0.1';
 const HAR_URL = `https://gitcode.com/Cangjie-TPC/formula-ffi/releases/download/${RELEASE_TAG}/formula_6.1.1-${RELEASE_TAG}.har`;
-const HAR_SHA256 = 'f345866fc3a58fe3e471a13b819c387c049caee65271d80ee0fb9a7737ed80fb';
+const HAR_SHA256 = 'bbc19847673371d6d3e66fe79caf455e359cecbef3045f53d0c9775ebf5c6762';
 const HAR_DIR = path.join(PROJECT_ROOT, 'formula_hybrid', 'har');
 const HAR_PATH = path.join(HAR_DIR, 'formula.har');
 const TAG_MARKER_PATH = path.join(HAR_DIR, 'formula.har.tag');
