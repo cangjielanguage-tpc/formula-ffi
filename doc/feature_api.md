@@ -65,6 +65,14 @@ interface TeXParseResult {
 latexStringToImageWithError(latexMathTextString: string, latexMathTextSize: number, latexMathTextColor: number, latexMathBackGroupColor: number, latexMathColorFormat: LatexMathColorFormat, resPath?: string, padding?: Padding | Length): Promise<TeXParseResult>
 ```
 
+### 缓存行为说明
+
+同参数重复调用命中进程内 LRU 结果缓存（容量 16MB / 500 条，两个 API 独立计数），返回字节与重新渲染一致；并发同参数请求共享同一次渲染结果。
+
+- 缓存准入：`latexStringToImage` 仅缓存非空渲染结果；`latexStringToImageWithError` 缓存成功与确定性解析错误（除 UnknownError(99) 外的结果码），UnknownError 视为瞬时故障不缓存、保持可重试
+- 共享契约：返回的 ArrayBuffer（含 TeXParseResult.imageBytes）为缓存共享主本，请只读使用（createPixelMap、Image 组件等消费）；不得修改其内容或对其执行 transfer / 作为 postMessage 的 transfer 参数——会使主本失效，影响后续所有同参数调用。如需修改或跨线程传递，请先自行拷贝（slice(0)）
+- 自愈：主本被 transfer 破坏后，下次同参数调用自动逐出并重新渲染，功能不受影响
+
 ### 结果码说明
 
 | 结果码 | 名称 | 说明 | 示例场景 |
