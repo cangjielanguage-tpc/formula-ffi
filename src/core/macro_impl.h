@@ -860,22 +860,19 @@ inline macro(questeq) {
 }
 
 inline macro(stackrel) {
+    // 第 1 个参数在上，第 2 个参数在下，与 \overset 相同
     sptr<Atom> a(new UnderOverAtom(
         TeXFormula(tp, args[2], false)._root,
-        TeXFormula(tp, args[3], false)._root,
-        UNIT_MU, 0.5f, true,
         TeXFormula(tp, args[1], false)._root,
-        UNIT_MU, 2.5f, true));
+        UNIT_MU, 2.5f, true, true));
     return sptr<Atom>(new TypedAtom(TYPE_RELATION, TYPE_RELATION, a));
 }
 
 inline macro(stackbin) {
     sptr<Atom> a(new UnderOverAtom(
         TeXFormula(tp, args[2], false)._root,
-        TeXFormula(tp, args[3], false)._root,
-        UNIT_MU, 0.5f, true,
         TeXFormula(tp, args[1], false)._root,
-        UNIT_MU, 2.5f, true));
+        UNIT_MU, 2.5f, true, true));
     return sptr<Atom>(new TypedAtom(TYPE_BINARY_OPERATOR, TYPE_BINARY_OPERATOR, a));
 }
 
@@ -1039,7 +1036,7 @@ inline macro(scriptscriptstyle) {
 inline macro(rotatebox) {
     float x = 0;
     if (!args[1].empty()) valueof(args[1], x);
-    return sptr<Atom>(new RotateAtom(TeXFormula(tp, args[2])._root, x, args[3]));
+    return sptr<Atom>(new RotateAtom(TeXFormula(tp, args[2])._root, x, args[4]));
 }
 
 inline macro(reflectbox) {
