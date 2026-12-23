@@ -36,16 +36,16 @@ macro(hvspace) {
 macro(rule) {
     auto w = SpaceAtom::getLength(args[1]);
     auto h = SpaceAtom::getLength(args[2]);
-    auto r = SpaceAtom::getLength(args[3]);
+    auto r = SpaceAtom::getLength(args[4]);
 
     return sptr<Atom>(new RuleAtom(w.first, w.second, h.first, h.second, r.first, -r.second));
 }
 
 macro(cfrac) {
     int numAlign = ALIGN_CENTER;
-    if (args[3] == L"r")
+    if (args[4] == L"r")
         numAlign = ALIGN_RIGHT;
-    else if (args[3] == L"l")
+    else if (args[4] == L"l")
         numAlign = ALIGN_LEFT;
     TeXFormula num(tp, args[1], false);
     TeXFormula denom(tp, args[2], false);

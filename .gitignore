@@ -16,3 +16,6 @@ src/Doxyfile
 prebuilt-scripts/
 build-asan/
 build-memcheck/
+# LLT 测试的第三方头文件，不入库
+tests/LLT/third_party/
+.idea/
